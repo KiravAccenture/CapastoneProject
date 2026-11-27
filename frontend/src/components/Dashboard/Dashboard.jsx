@@ -1,14 +1,17 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { policyService, authService } from '../../services/api';
+import { policyService, authService, productService } from '../../services/api';
 import PolicyList from './PolicyList';
+import ProductCatalog from './ProductCatalog';
 import './Dashboard.css';
 
 export default function Dashboard() {
   const [customer, setCustomer] = useState(null);
   const [policies, setPolicies] = useState([]);
+  const [availableProducts, setAvailableProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [activeTab, setActiveTab] = useState('policies');
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -25,12 +28,21 @@ export default function Dashboard() {
         setCustomer(customerInfo);
 
         // Fetch customer policies
-        const response = await policyService.getCustomerPolicies(customerInfo.customerId);
+        const policyResponse = await policyService.getCustomerPolicies(customerInfo.customerId);
 
-        if (Array.isArray(response.data)) {
-          setPolicies(response.data);
-        } else if (response.data.message) {
+        if (Array.isArray(policyResponse.data)) {
+          setPolicies(policyResponse.data);
+        } else if (policyResponse.data.message) {
           setPolicies([]);
+        }
+
+        // Fetch available products
+        const productResponse = await productService.getAvailableProducts(customerInfo.customerId);
+
+        if (Array.isArray(productResponse.data)) {
+          setAvailableProducts(productResponse.data);
+        } else if (productResponse.data.message) {
+          setAvailableProducts([]);
         }
       } catch (err) {
         setError('Failed to load dashboard. Please try again.');
@@ -116,27 +128,67 @@ export default function Dashboard() {
           </div>
         )}
 
-        {/* Policies Section */}
+        {/* Tabbed Section */}
         <div className="policies-section">
-          <h2>Your Insurance Policies</h2>
+          <div className="tab-navigation">
+            <button
+              className={`tab-button ${activeTab === 'policies' ? 'active' : ''}`}
+              onClick={() => setActiveTab('policies')}
+            >
+              <span className="tab-icon">📋</span>
+              My Policies
+              {policies.length > 0 && <span className="tab-badge">{policies.length}</span>}
+            </button>
+            <button
+              className={`tab-button ${activeTab === 'products' ? 'active' : ''}`}
+              onClick={() => setActiveTab('products')}
+            >
+              <span className="tab-icon">🛍️</span>
+              Available Products
+              {availableProducts.length > 0 && (
+                <span className="tab-badge">{availableProducts.length}</span>
+              )}
+            </button>
+          </div>
 
-          {policies.length === 0 ? (
-            <div className="no-policies-message">
-              <div className="empty-state">
-                <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
-                  <path
-                    d="M40 10C22.33 10 8 24.33 8 42c0 17.67 14.33 32 32 32s32-14.33 32-32-14.33-32-32-32zm0 58c-14.36 0-26-11.64-26-26s11.64-26 26-26 26 11.64 26 26-11.64 26-26 26z"
-                    fill="#999"
-                  />
-                </svg>
-                <h3>No Policies Found</h3>
-                <p>You haven't registered any insurance policies yet.</p>
-                <p>Explore available policies and register for suitable coverage.</p>
-              </div>
-            </div>
-          ) : (
-            <PolicyList policies={policies} />
-          )}
+          <div className="tab-content">
+            {activeTab === 'policies' && (
+              <>
+                <h2>Your Insurance Policies</h2>
+                {policies.length === 0 ? (
+                  <div className="no-policies-message">
+                    <div className="empty-state">
+                      <svg width="80" height="80" viewBox="0 0 80 80" fill="none">
+                        <path
+                          d="M40 10C22.33 10 8 24.33 8 42c0 17.67 14.33 32 32 32s32-14.33 32-32-14.33-32-32-32zm0 58c-14.36 0-26-11.64-26-26s11.64-26 26-26 26 11.64 26 26-11.64 26-26 26z"
+                          fill="#999"
+                        />
+                      </svg>
+                      <h3>No Policies Found</h3>
+                      <p>You haven't registered any insurance policies yet.</p>
+                      <p>Explore available policies and register for suitable coverage.</p>
+                    </div>
+                  </div>
+                ) : (
+                  <PolicyList policies={policies} />
+                )}
+              </>
+            )}
+
+            {activeTab === 'products' && (
+              <>
+                <h2>Available Insurance Products</h2>
+                <ProductCatalog
+                  products={availableProducts}
+                  onProductRegister={() => {
+                    // Reload dashboard to update policies and products
+                    setActiveTab('policies');
+                    // Could implement actual reload here
+                  }}
+                />
+              </>
+            )}
+          </div>
         </div>
       </main>
     </div>

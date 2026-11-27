@@ -216,6 +216,82 @@
   font-size: 14px;
 }
 
+/* Tab Navigation */
+.tab-navigation {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 25px;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 0;
+}
+
+.tab-button {
+  background: none;
+  border: none;
+  padding: 15px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+}
+
+.tab-button .tab-icon {
+  font-size: 18px;
+}
+
+.tab-button .tab-badge {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 20px;
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-left: 5px;
+}
+
+.tab-button:hover {
+  color: #667eea;
+}
+
+.tab-button.active {
+  color: #667eea;
+  border-bottom-color: #667eea;
+}
+
+.tab-button.active .tab-icon {
+  transform: scale(1.1);
+}
+
+/* Tab Content */
+.tab-content {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tab-content h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #333;
+  font-size: 22px;
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
   .header-content {
@@ -242,5 +318,49 @@
 
   .policies-section h2 {
     font-size: 18px;
+  }
+
+  .tab-navigation {
+    gap: 5px;
+    margin-bottom: 15px;
+  }
+
+  .tab-button {
+    padding: 12px 15px;
+    font-size: 13px;
+  }
+
+  .tab-button .tab-icon {
+    font-size: 16px;
+  }
+
+  .tab-button .tab-badge {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tab-navigation {
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .tab-navigation::-webkit-scrollbar {
+    display: none;
+  }
+
+  .tab-button {
+    padding: 12px 12px;
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .tab-button .tab-icon {
+    font-size: 14px;
+  }
+
+  .tab-button .tab-badge {
+    display: none;
   }
 }

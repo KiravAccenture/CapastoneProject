@@ -1,0 +1,223 @@
+import React, { useState } from 'react';
+import './RegistrationModal.css';
+
+export default function RegistrationModal({ product, onClose, onSuccess }) {
+  const [formData, setFormData] = useState({
+    policyName: product.productName,
+    policyType: product.productType,
+    premiumFrequency: product.premiumFrequency,
+    premiumAmount: product.premiumAmount,
+    sumInsured: product.sumInsured,
+    policyTerm: product.policyTerm,
+    startDate: new Date().toISOString().split('T')[0],
+  });
+
+  const [loading, setLoading] = useState(false);
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData({
+      ...formData,
+      [name]: value,
+    });
+  };
+
+  const generatePolicyNumber = () => {
+    const typePrefix = product.productType.split(' ')[0].substring(0, 2).toUpperCase();
+    const year = new Date().getFullYear();
+    const random = Math.floor(Math.random() * 1000)
+      .toString()
+      .padStart(3, '0');
+    return `${typePrefix}-${year}-${random}`;
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError('');
+    setMessage('');
+    setLoading(true);
+
+    try {
+      // For now, just show a success message
+      // The actual registration endpoint will be implemented in FR-1 Part D
+      setMessage(
+        'Registration successful! This policy will appear in "My Policies" section.'
+      );
+
+      setTimeout(() => {
+        onSuccess();
+      }, 2000);
+    } catch (err) {
+      setError('Failed to register policy. Please try again.');
+      console.error('Registration error:', err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const calculateMaturityDate = () => {
+    const startDate = new Date(formData.startDate);
+    const maturityDate = new Date(
+      startDate.getFullYear() + parseInt(formData.policyTerm),
+      startDate.getMonth(),
+      startDate.getDate()
+    );
+    return maturityDate.toLocaleDateString('en-IN', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric',
+    });
+  };
+
+  const formatCurrency = (amount) => {
+    return new Intl.NumberFormat('en-IN', {
+      style: 'currency',
+      currency: 'INR',
+    }).format(amount);
+  };
+
+  return (
+    <div className="modal-overlay" onClick={onClose}>
+      <div className="modal-content" onClick={(e) => e.stopPropagation()}>
+        <div className="modal-header">
+          <h2>Policy Registration</h2>
+          <button className="close-button" onClick={onClose}>
+            ×
+          </button>
+        </div>
+
+        <div className="modal-body">
+          {error && <div className="error-message">{error}</div>}
+          {message && <div className="success-message">{message}</div>}
+
+          <form onSubmit={handleSubmit}>
+            <div className="form-row">
+              <div className="form-group half">
+                <label>Policy Number</label>
+                <input
+                  type="text"
+                  value={generatePolicyNumber()}
+                  disabled
+                  className="read-only"
+                />
+                <small>Auto-generated</small>
+              </div>
+
+              <div className="form-group half">
+                <label>Policy Type</label>
+                <input
+                  type="text"
+                  name="policyType"
+                  value={formData.policyType}
+                  disabled
+                  className="read-only"
+                />
+              </div>
+            </div>
+
+            <div className="form-group">
+              <label>Policy Name</label>
+              <input
+                type="text"
+                name="policyName"
+                value={formData.policyName}
+                onChange={handleChange}
+              />
+            </div>
+
+            <div className="form-row">
+              <div className="form-group half">
+                <label>Start Date</label>
+                <input
+                  type="date"
+                  name="startDate"
+                  value={formData.startDate}
+                  onChange={handleChange}
+                  required
+                />
+              </div>
+
+              <div className="form-group half">
+                <label>Maturity Date</label>
+                <input
+                  type="text"
+                  value={calculateMaturityDate()}
+                  disabled
+                  className="read-only"
+                />
+                <small>Auto-calculated based on term</small>
+              </div>
+            </div>
+
+            <div className="form-row">
+              <div className="form-group half">
+                <label>Policy Term (Years)</label>
+                <input
+                  type="number"
+                  name="policyTerm"
+                  value={formData.policyTerm}
+                  onChange={handleChange}
+                  disabled
+                  className="read-only"
+                />
+              </div>
+
+              <div className="form-group half">
+                <label>Premium Frequency</label>
+                <input
+                  type="text"
+                  name="premiumFrequency"
+                  value={formData.premiumFrequency}
+                  disabled
+                  className="read-only"
+                />
+              </div>
+            </div>
+
+            <div className="form-row">
+              <div className="form-group half">
+                <label>Premium Amount (per installment)</label>
+                <input
+                  type="text"
+                  value={formatCurrency(formData.premiumAmount)}
+                  disabled
+                  className="read-only"
+                />
+              </div>
+
+              <div className="form-group half">
+                <label>Sum Insured</label>
+                <input
+                  type="text"
+                  value={formatCurrency(formData.sumInsured)}
+                  disabled
+                  className="read-only"
+                />
+              </div>
+            </div>
+
+            <div className="form-actions">
+              <button
+                type="button"
+                className="cancel-button"
+                onClick={onClose}
+                disabled={loading}
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                className="confirm-button"
+                disabled={loading}
+              >
+                {loading ? 'Registering...' : 'Confirm & Register'}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  );
+}

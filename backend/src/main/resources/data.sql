@@ -1,11 +1,11 @@
 -- Insert sample products
-INSERT INTO products (product_name, product_type, description, base_price, created_date)
+INSERT INTO products (product_name, product_type, description, base_price, premium_frequency, premium_amount, policy_term, sum_insured, created_date)
 VALUES
-    ('Health Shield Plus', 'Health Insurance', 'Comprehensive health coverage with hospitalization benefits', 5000.00, NOW()),
-    ('Life Secure Pro', 'Life Insurance', 'Term life insurance with high coverage amount', 3000.00, NOW()),
-    ('Motor Guardian', 'Vehicle Insurance', 'Complete motor vehicle insurance coverage', 2000.00, NOW()),
-    ('Home Protect', 'Home Insurance', 'Full home and property insurance coverage', 4000.00, NOW()),
-    ('Travel Safe', 'Travel Insurance', 'International travel insurance coverage', 1500.00, NOW());
+    ('Health Shield Plus', 'Health Insurance', 'Comprehensive health coverage with hospitalization benefits', 5000.00, 'Monthly', 5000.00, 10, 500000.00, NOW()),
+    ('Life Secure Pro', 'Life Insurance', 'Term life insurance with high coverage amount', 3000.00, 'Quarterly', 3000.00, 20, 1000000.00, NOW()),
+    ('Motor Guardian', 'Vehicle Insurance', 'Complete motor vehicle insurance coverage', 2000.00, 'Yearly', 2000.00, 1, 200000.00, NOW()),
+    ('Home Protect', 'Home Insurance', 'Full home and property insurance coverage', 4000.00, 'Half-Yearly', 4000.00, 5, 2000000.00, NOW()),
+    ('Travel Safe', 'Travel Insurance', 'International travel insurance coverage', 1500.00, 'Yearly', 1500.00, 1, 500000.00, NOW());
 
 -- Insert sample customer (password is BCrypt hash of "password123")
 INSERT INTO customers (first_name, last_name, email, phone, address, password, date_of_birth, created_date, updated_date)

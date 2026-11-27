@@ -51,4 +51,16 @@ export const policyService = {
   },
 };
 
+export const productService = {
+  getAvailableProducts: (customerId) => {
+    return api.get(`/products/available/${customerId}`);
+  },
+  getAllProducts: () => {
+    return api.get('/products/all');
+  },
+  getProductById: (productId) => {
+    return api.get(`/products/${productId}`);
+  },
+};
+
 export default api;

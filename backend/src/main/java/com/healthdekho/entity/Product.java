@@ -30,6 +30,18 @@ public class Product {
     @Column(nullable = false)
     private BigDecimal basePrice;
 
+    @Column(nullable = false)
+    private String premiumFrequency;
+
+    @Column(nullable = false)
+    private BigDecimal premiumAmount;
+
+    @Column(nullable = false)
+    private Integer policyTerm;
+
+    @Column(nullable = false)
+    private BigDecimal sumInsured;
+
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdDate;
 
