@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: HealthDekho Insurance Management System
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/healthdekho_db
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        show_sql: false
+        jdbc:
+          batch_size: 20
+        order_inserts: true
+        order_updates: true
+    open-in-view: false
+
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+      indent-output: true
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+jwt:
+  secret: HealthDekhoInsuranceManagementSystemSecretKeyForJWTTokenGeneration2024
+  expiration: 86400000
+
+logging:
+  level:
+    root: INFO
+    com.healthdekho: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
