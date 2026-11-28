@@ -1,0 +1,190 @@
+.results-table-wrapper {
+  overflow-x: auto;
+  margin-bottom: 20px;
+  border-radius: 4px;
+  border: 1px solid #ddd;
+}
+
+.results-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.results-table thead {
+  background-color: #f9f9f9;
+  border-bottom: 2px solid #ddd;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.results-table th {
+  padding: 15px 12px;
+  text-align: left;
+  font-weight: bold;
+  color: #333;
+  white-space: nowrap;
+}
+
+.results-table td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  color: #333;
+}
+
+.results-table tbody tr {
+  transition: background-color 0.2s;
+}
+
+.results-table tbody tr:hover {
+  background-color: #f9f9f9;
+}
+
+/* Status Row Colors */
+.results-table tr.status-paid {
+  background-color: #f1f8e9;
+}
+
+.results-table tr.status-pending {
+  background-color: #fff3e0;
+}
+
+.results-table tr.status-partial {
+  background-color: #e3f2fd;
+}
+
+/* Sortable Columns */
+.results-table th.sortable {
+  cursor: pointer;
+  user-select: none;
+  color: #0066cc;
+  transition: background-color 0.2s;
+}
+
+.results-table th.sortable:hover {
+  background-color: #f0f0f0;
+}
+
+/* Policy ID Column */
+.policy-id {
+  font-weight: bold;
+}
+
+.policy-number {
+  display: inline-block;
+  padding: 4px 8px;
+  background-color: #f0f7ff;
+  color: #0066cc;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+/* Currency Columns */
+.currency-col {
+  text-align: right;
+  font-family: 'Courier New', monospace;
+}
+
+/* Status Badges */
+.badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.badge.status-paid {
+  background-color: #4caf50;
+  color: white;
+}
+
+.badge.status-pending {
+  background-color: #ff9800;
+  color: white;
+}
+
+.badge.status-partial {
+  background-color: #2196f3;
+  color: white;
+}
+
+/* Scrollbar Styling */
+.results-table-wrapper::-webkit-scrollbar {
+  height: 6px;
+}
+
+.results-table-wrapper::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.results-table-wrapper::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 3px;
+}
+
+.results-table-wrapper::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .results-table {
+    font-size: 13px;
+  }
+
+  .results-table th {
+    padding: 12px 10px;
+  }
+
+  .results-table td {
+    padding: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .results-table-wrapper {
+    border-radius: 0;
+  }
+
+  .results-table {
+    font-size: 12px;
+  }
+
+  .results-table th {
+    padding: 10px 8px;
+  }
+
+  .results-table td {
+    padding: 8px;
+  }
+
+  /* Hide non-essential columns on mobile */
+  .results-table th:nth-child(5),
+  .results-table td:nth-child(5) {
+    display: none;
+  }
+
+  .results-table th:nth-child(6),
+  .results-table td:nth-child(6) {
+    display: none;
+  }
+
+  .results-table th:nth-child(7),
+  .results-table td:nth-child(7) {
+    display: none;
+  }
+
+  .results-table th:nth-child(10),
+  .results-table td:nth-child(10) {
+    display: none;
+  }
+
+  .policy-number {
+    padding: 2px 6px;
+    font-size: 11px;
+  }
+}

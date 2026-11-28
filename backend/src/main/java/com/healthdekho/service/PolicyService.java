@@ -37,13 +37,14 @@ public class PolicyService {
                 .policyNumber(policy.getPolicyNumber())
                 .policyName(policy.getPolicyName())
                 .policyType(policy.getPolicyType())
-                .policyTerm(policy.getPolicyTerm())
-                .startDate(policy.getStartDate())
-                .maturityDate(policy.getMaturityDate())
+                .policyTermYears(policy.getPolicyTermYears())
+                .policyStartDate(policy.getPolicyStartDate())
+                .policyMaturityDate(policy.getPolicyMaturityDate())
                 .premiumFrequency(policy.getPremiumFrequency())
                 .premiumAmount(policy.getPremiumAmount())
                 .sumInsured(policy.getSumInsured())
-                .status(policy.getStatus())
+                .totalPremiumPayable(policy.getTotalPremiumPayable())
+                .policyStatus(policy.getPolicyStatus())
                 .build();
     }
 }

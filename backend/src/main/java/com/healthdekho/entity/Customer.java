@@ -19,40 +19,25 @@ public class Customer {
     private Long customerId;
 
     @Column(nullable = false)
-    private String firstName;
+    private String customerName;
 
     @Column(nullable = false)
-    private String lastName;
+    private LocalDate dateOfBirth;
 
     @Column(nullable = false, unique = true)
     private String email;
 
     @Column(nullable = false)
-    private String phone;
+    private String phoneNumber;
 
-    @Column(nullable = false)
+    @Column(length = 250)
     private String address;
 
-    @Column(nullable = false)
-    private String password;
-
-    @Column(nullable = false)
-    private LocalDate dateOfBirth;
-
     @Column(nullable = false, updatable = false)
-    private LocalDateTime createdDate;
-
-    @Column(nullable = false)
-    private LocalDateTime updatedDate;
+    private LocalDateTime createdAt;
 
     @PrePersist
     protected void onCreate() {
-        createdDate = LocalDateTime.now();
-        updatedDate = LocalDateTime.now();
-    }
-
-    @PreUpdate
-    protected void onUpdate() {
-        updatedDate = LocalDateTime.now();
+        createdAt = LocalDateTime.now();
     }
 }

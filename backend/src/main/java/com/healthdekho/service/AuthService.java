@@ -6,7 +6,7 @@ import com.healthdekho.entity.Customer;
 import com.healthdekho.repository.CustomerRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,8 +20,8 @@ public class AuthService {
     @Autowired
     private JwtTokenProvider jwtTokenProvider;
 
-    @Autowired
-    private PasswordEncoder passwordEncoder;
+    @Value("${app.auth.password:Password@123}")
+    private String defaultPassword;
 
     @Transactional(readOnly = true)
     public LoginResponse login(LoginRequest loginRequest) {
@@ -33,7 +33,8 @@ public class AuthService {
                     return new RuntimeException("Invalid email or password");
                 });
 
-        if (!passwordEncoder.matches(loginRequest.getPassword(), customer.getPassword())) {
+        // Validate password against configured password
+        if (!loginRequest.getPassword().equals(defaultPassword)) {
             log.error("Password mismatch for customer: {}", loginRequest.getEmail());
             throw new RuntimeException("Invalid email or password");
         }
@@ -45,8 +46,7 @@ public class AuthService {
         return LoginResponse.builder()
                 .token(token)
                 .customerId(customer.getCustomerId())
-                .firstName(customer.getFirstName())
-                .lastName(customer.getLastName())
+                .customerName(customer.getCustomerName())
                 .email(customer.getEmail())
                 .build();
     }

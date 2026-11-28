@@ -49,6 +49,41 @@ export const policyService = {
   getCustomerPolicies: (customerId) => {
     return api.get(`/policies/customer/${customerId}`);
   },
+  registerPolicy: (customerId, productId, policyStartDate) => {
+    return api.post('/policies/register', {
+      customer_id: customerId,
+      product_id: productId,
+      policy_start_date: policyStartDate,
+    });
+  },
+  searchPoliciesByCriteria: (policyIdentifier, customerName, dateOfBirth, page = 0, pageSize = 20) => {
+    return api.post('/policies/search', {
+      policy_identifier: policyIdentifier,
+      customer_name: customerName,
+      date_of_birth: dateOfBirth,
+      page,
+      page_size: pageSize,
+    });
+  },
+};
+
+export const premiumService = {
+  searchPolicy: (policyIdentifier) => {
+    return api.post('/premiums/search-policy', {
+      policy_identifier: policyIdentifier,
+    });
+  },
+  recordPayment: (policyId, installmentPayments, paymentMethod, transactionReference = null) => {
+    return api.post('/premiums/record-payment', {
+      policy_id: policyId,
+      installment_payments: installmentPayments,
+      payment_method: paymentMethod,
+      transaction_reference: transactionReference,
+    });
+  },
+  getPaymentHistory: (installmentId) => {
+    return api.get(`/premiums/payment-history/${installmentId}`);
+  },
 };
 
 export const productService = {

@@ -13,10 +13,9 @@ import java.time.LocalDate;
 public class CustomerDTO {
 
     private Long customerId;
-    private String firstName;
-    private String lastName;
-    private String email;
-    private String phone;
-    private String address;
+    private String customerName;
     private LocalDate dateOfBirth;
+    private String email;
+    private String phoneNumber;
+    private String address;
 }

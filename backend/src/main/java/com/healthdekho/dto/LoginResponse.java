@@ -13,7 +13,6 @@ public class LoginResponse {
 
     private String token;
     private Long customerId;
-    private String firstName;
-    private String lastName;
+    private String customerName;
     private String email;
 }

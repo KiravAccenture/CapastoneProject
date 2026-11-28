@@ -7,9 +7,10 @@ import lombok.NoArgsConstructor;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Entity
-@Table(name = "policies")
+@Table(name = "customer_policies")
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -19,6 +20,9 @@ public class Policy {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long policyId;
 
+    @Column(nullable = false, unique = true, length = 40)
+    private String policyNumber;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "customer_id", nullable = false)
     private Customer customer;
@@ -27,25 +31,16 @@ public class Policy {
     @JoinColumn(name = "product_id", nullable = false)
     private Product product;
 
-    @Column(nullable = false, unique = true)
-    private String policyNumber;
+    @Column(nullable = false)
+    private LocalDate policyStartDate;
 
     @Column(nullable = false)
-    private String policyName;
+    private LocalDate policyMaturityDate;
 
     @Column(nullable = false)
-    private String policyType;
+    private Integer policyTermYears;
 
-    @Column(nullable = false)
-    private Integer policyTerm;
-
-    @Column(nullable = false)
-    private LocalDate startDate;
-
-    @Column(nullable = false)
-    private LocalDate maturityDate;
-
-    @Column(nullable = false)
+    @Column(nullable = false, length = 20)
     private String premiumFrequency;
 
     @Column(nullable = false)
@@ -55,22 +50,20 @@ public class Policy {
     private BigDecimal sumInsured;
 
     @Column(nullable = false)
-    private String status;
+    private BigDecimal totalPremiumPayable;
+
+    @Column(nullable = false, length = 20)
+    private String policyStatus;
 
     @Column(nullable = false, updatable = false)
-    private LocalDateTime createdDate;
+    private LocalDateTime createdAt;
 
-    @Column(nullable = false)
-    private LocalDateTime updatedDate;
+    @OneToMany(mappedBy = "policy", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<PremiumInstallment> installments;
 
     @PrePersist
     protected void onCreate() {
-        createdDate = LocalDateTime.now();
-        updatedDate = LocalDateTime.now();
-    }
-
-    @PreUpdate
-    protected void onUpdate() {
-        updatedDate = LocalDateTime.now();
+        createdAt = LocalDateTime.now();
+        if (policyStatus == null) policyStatus = "ACTIVE";
     }
 }

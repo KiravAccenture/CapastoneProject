@@ -80,14 +80,16 @@ public class ProductService {
     private ProductDTO convertToDTO(Product product) {
         return ProductDTO.builder()
                 .productId(product.getProductId())
-                .productName(product.getProductName())
-                .productType(product.getProductType())
-                .description(product.getDescription())
-                .basePrice(product.getBasePrice())
+                .productCode(product.getProductCode())
+                .policyName(product.getPolicyName())
+                .policyType(product.getPolicyType())
+                .policyTermYears(product.getPolicyTermYears())
+                .sumInsured(product.getSumInsured())
                 .premiumFrequency(product.getPremiumFrequency())
                 .premiumAmount(product.getPremiumAmount())
-                .policyTerm(product.getPolicyTerm())
-                .sumInsured(product.getSumInsured())
+                .minEntryAge(product.getMinEntryAge())
+                .maxEntryAge(product.getMaxEntryAge())
+                .active(product.getActive())
                 .build();
     }
 }

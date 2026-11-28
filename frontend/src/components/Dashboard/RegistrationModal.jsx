@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { policyService } from '../../services/api';
 import './RegistrationModal.css';
 
 export default function RegistrationModal({ product, onClose, onSuccess }) {
@@ -40,17 +41,60 @@ export default function RegistrationModal({ product, onClose, onSuccess }) {
     setLoading(true);
 
     try {
-      // For now, just show a success message
-      // The actual registration endpoint will be implemented in FR-1 Part D
-      setMessage(
-        'Registration successful! This policy will appear in "My Policies" section.'
+      // Get customer ID from localStorage
+      const customerData = localStorage.getItem('customer');
+      if (!customerData) {
+        setError('Customer information not found. Please login again.');
+        setLoading(false);
+        return;
+      }
+
+      const customer = JSON.parse(customerData);
+
+      // Call the registerPolicy API endpoint
+      const response = await policyService.registerPolicy(
+        customer.customerId,
+        product.productId,
+        formData.startDate
       );
 
-      setTimeout(() => {
-        onSuccess();
-      }, 2000);
+      // Check if response contains policy details
+      if (response.data && response.data.policyNumber) {
+        setMessage(
+          `Policy registered successfully! Policy Number: ${response.data.policyNumber}`
+        );
+
+        setTimeout(() => {
+          onSuccess();
+        }, 2000);
+      } else {
+        setMessage('Registration successful! This policy will appear in "My Policies" section.');
+        setTimeout(() => {
+          onSuccess();
+        }, 2000);
+      }
     } catch (err) {
-      setError('Failed to register policy. Please try again.');
+      // Handle specific error responses from backend
+      if (err.response?.data) {
+        const errorData = err.response.data;
+        if (errorData.error) {
+          setError(errorData.error);
+        } else if (errorData.message) {
+          setError(errorData.message);
+        } else {
+          setError('Failed to register policy. Please try again.');
+        }
+
+        // Log additional error details
+        if (errorData.code) {
+          console.error('Error code:', errorData.code);
+        }
+        if (errorData.reason) {
+          console.error('Reason:', errorData.reason);
+        }
+      } else {
+        setError('Failed to register policy. Please try again.');
+      }
       console.error('Registration error:', err);
     } finally {
       setLoading(false);

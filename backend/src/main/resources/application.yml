@@ -27,6 +27,11 @@ spring:
       write-dates-as-timestamps: false
       indent-output: true
 
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      model: gpt-4-turbo-preview
+
 server:
   port: 8080
   servlet:
@@ -35,6 +40,16 @@ server:
 jwt:
   secret: HealthDekhoInsuranceManagementSystemSecretKeyForJWTTokenGeneration2024
   expiration: 86400000
+
+app:
+  auth:
+    password: Password@123
+  ai:
+    recommendation:
+      max-recommendations: 10
+      min-match-score: 0.6
+      enable-caching: true
+      cache-ttl-minutes: 30
 
 logging:
   level:

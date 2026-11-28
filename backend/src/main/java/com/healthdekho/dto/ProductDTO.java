@@ -13,14 +13,14 @@ import java.math.BigDecimal;
 public class ProductDTO {
 
     private Long productId;
-    private String productName;
-    private String productType;
-    private String description;
-    private BigDecimal basePrice;
-
-    // Premium details for policy registration
+    private String productCode;
+    private String policyName;
+    private String policyType;
+    private Integer policyTermYears;
+    private BigDecimal sumInsured;
     private String premiumFrequency;
     private BigDecimal premiumAmount;
-    private Integer policyTerm;
-    private BigDecimal sumInsured;
+    private Integer minEntryAge;
+    private Integer maxEntryAge;
+    private Boolean active;
 }

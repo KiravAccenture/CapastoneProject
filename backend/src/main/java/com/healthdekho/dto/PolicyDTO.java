@@ -17,11 +17,12 @@ public class PolicyDTO {
     private String policyNumber;
     private String policyName;
     private String policyType;
-    private Integer policyTerm;
-    private LocalDate startDate;
-    private LocalDate maturityDate;
+    private Integer policyTermYears;
+    private LocalDate policyStartDate;
+    private LocalDate policyMaturityDate;
     private String premiumFrequency;
     private BigDecimal premiumAmount;
     private BigDecimal sumInsured;
-    private String status;
+    private BigDecimal totalPremiumPayable;
+    private String policyStatus;
 }

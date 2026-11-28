@@ -1,0 +1,362 @@
+.premium-payment-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+.premium-payment-container h1 {
+  color: #333;
+  margin-bottom: 30px;
+  font-size: 28px;
+}
+
+/* Search Section */
+.search-section {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 30px;
+}
+
+.search-form {
+  display: flex;
+  gap: 10px;
+}
+
+.search-input {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #0066cc;
+  box-shadow: 0 0 5px rgba(0, 102, 204, 0.3);
+}
+
+.search-btn {
+  padding: 12px 25px;
+  background-color: #0066cc;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.search-btn:hover:not(:disabled) {
+  background-color: #0052a3;
+}
+
+.search-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error-message {
+  color: #d32f2f;
+  background-color: #ffebee;
+  padding: 12px;
+  border-radius: 4px;
+  margin-top: 10px;
+  border-left: 4px solid #d32f2f;
+}
+
+/* Policy Summary Section */
+.policy-summary {
+  margin-bottom: 30px;
+}
+
+.summary-card {
+  background: white;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.summary-card h2 {
+  color: #0066cc;
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 22px;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.summary-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.summary-item label {
+  color: #666;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.summary-item span {
+  color: #333;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Installment Section */
+.installment-section {
+  background: white;
+  padding: 25px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  margin-bottom: 30px;
+}
+
+.installment-section h2 {
+  color: #333;
+  margin-top: 0;
+  margin-bottom: 20px;
+}
+
+.installment-table-wrapper {
+  overflow-x: auto;
+  margin-bottom: 20px;
+}
+
+.installment-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.installment-table thead {
+  background-color: #f9f9f9;
+  border-bottom: 2px solid #ddd;
+}
+
+.installment-table th {
+  padding: 12px;
+  text-align: left;
+  font-weight: bold;
+  color: #333;
+}
+
+.installment-table td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  color: #333;
+}
+
+.installment-table tbody tr {
+  transition: background-color 0.2s;
+}
+
+.installment-table tbody tr:hover {
+  background-color: #f9f9f9;
+}
+
+/* Status Row Colors */
+.installment-table tr.status-paid {
+  background-color: #f1f8e9;
+}
+
+.installment-table tr.status-pending {
+  background-color: #fff3e0;
+}
+
+.installment-table tr.status-partial {
+  background-color: #e3f2fd;
+}
+
+.installment-table tr.status-overdue {
+  background-color: #ffebee;
+}
+
+.badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.badge.status-paid {
+  background-color: #4caf50;
+  color: white;
+}
+
+.badge.status-pending {
+  background-color: #ff9800;
+  color: white;
+}
+
+.badge.status-partial {
+  background-color: #2196f3;
+  color: white;
+}
+
+.badge.status-overdue {
+  background-color: #f44336;
+  color: white;
+}
+
+.pay-btn {
+  padding: 6px 12px;
+  background-color: #0066cc;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: bold;
+  transition: background-color 0.2s;
+}
+
+.pay-btn:hover {
+  background-color: #0052a3;
+}
+
+/* Payment History Section */
+.history-row {
+  background-color: #fafafa;
+}
+
+.history-row td {
+  padding: 0;
+  border: none;
+}
+
+.payment-history {
+  padding: 20px;
+  background-color: #fafafa;
+  border-radius: 4px;
+  margin: 10px 0;
+}
+
+.payment-history h4 {
+  margin-top: 0;
+  color: #333;
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.history-table thead {
+  background-color: #e8e8e8;
+  border-bottom: 1px solid #ddd;
+}
+
+.history-table th {
+  padding: 8px;
+  text-align: left;
+  font-weight: bold;
+  color: #333;
+}
+
+.history-table td {
+  padding: 8px;
+  border-bottom: 1px solid #ddd;
+  color: #555;
+}
+
+.expand-row {
+  cursor: pointer;
+  background-color: #f5f5f5;
+}
+
+.expand-row:hover {
+  background-color: #efefef;
+}
+
+.expand-cell {
+  text-align: center;
+  color: #0066cc;
+  font-weight: bold;
+  padding: 10px 12px !important;
+  user-select: none;
+}
+
+.expand-icon {
+  margin-right: 8px;
+  display: inline-block;
+  transition: transform 0.2s;
+}
+
+/* Payment Summary */
+.payment-summary {
+  background-color: #e3f2fd;
+  padding: 20px;
+  border-radius: 8px;
+  border-left: 4px solid #0066cc;
+  margin-top: 20px;
+}
+
+.payment-summary h3 {
+  margin-top: 0;
+  color: #0066cc;
+}
+
+.summary-details {
+  margin-bottom: 15px;
+}
+
+.summary-details p {
+  margin: 8px 0;
+  color: #333;
+  font-size: 14px;
+}
+
+.process-payment-btn {
+  padding: 12px 25px;
+  background-color: #0066cc;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+
+.process-payment-btn:hover {
+  background-color: #0052a3;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .search-form {
+    flex-direction: column;
+  }
+
+  .search-input,
+  .search-btn {
+    width: 100%;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .installment-table {
+    font-size: 12px;
+  }
+
+  .installment-table th,
+  .installment-table td {
+    padding: 8px 4px;
+  }
+}

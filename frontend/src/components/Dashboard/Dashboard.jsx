@@ -69,6 +69,33 @@ export default function Dashboard() {
     }
   };
 
+  const refreshPoliciesAndProducts = async () => {
+    try {
+      const customerData = localStorage.getItem('customer');
+      if (!customerData) return;
+
+      const customerInfo = JSON.parse(customerData);
+
+      // Refresh customer policies
+      const policyResponse = await policyService.getCustomerPolicies(customerInfo.customerId);
+      if (Array.isArray(policyResponse.data)) {
+        setPolicies(policyResponse.data);
+      } else if (policyResponse.data.message) {
+        setPolicies([]);
+      }
+
+      // Refresh available products
+      const productResponse = await productService.getAvailableProducts(customerInfo.customerId);
+      if (Array.isArray(productResponse.data)) {
+        setAvailableProducts(productResponse.data);
+      } else if (productResponse.data.message) {
+        setAvailableProducts([]);
+      }
+    } catch (err) {
+      console.error('Error refreshing dashboard:', err);
+    }
+  };
+
   if (loading) {
     return (
       <div className="dashboard-container">
@@ -181,9 +208,9 @@ export default function Dashboard() {
                 <ProductCatalog
                   products={availableProducts}
                   onProductRegister={() => {
-                    // Reload dashboard to update policies and products
+                    // Refresh data and switch to policies tab
                     setActiveTab('policies');
-                    // Could implement actual reload here
+                    refreshPoliciesAndProducts();
                   }}
                 />
               </>
