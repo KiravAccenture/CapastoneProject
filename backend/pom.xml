@@ -88,14 +88,14 @@
             <scope>runtime</scope>
         </dependency>
 
-        <!-- Spring AI -->
+        <!-- Spring AI Bedrock -->
         <dependency>
             <groupId>org.springframework.ai</groupId>
-            <artifactId>spring-ai-bedrock-ai-spring-boot-starter</artifactId>
+            <artifactId>spring-ai-bedrock</artifactId>
             <version>${spring-ai.version}</version>
         </dependency>
 
-        <!-- AWS SDK -->
+        <!-- AWS SDK for Bedrock -->
         <dependency>
             <groupId>software.amazon.awssdk</groupId>
             <artifactId>bedrockruntime</artifactId>
