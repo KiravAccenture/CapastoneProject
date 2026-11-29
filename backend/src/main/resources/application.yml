@@ -34,7 +34,7 @@ spring:
       model: anthropic.claude-3-5-sonnet-20241022-v2:0
 
 server:
-  port: 8080
+  port: 7070
   servlet:
     context-path: /
 
