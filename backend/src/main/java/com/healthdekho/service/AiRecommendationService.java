@@ -261,7 +261,7 @@ public class AiRecommendationService {
             PromptTemplate promptTemplate = new PromptTemplate(promptText);
             Prompt prompt = promptTemplate.create();
 
-            String response = chatModel.call(prompt).getResult().getOutput().getContent();
+            String response = chatModel.call(prompt).getResult().getOutput().getText();
 
             log.debug("AI service response length: {}", response.length());
             return response;
