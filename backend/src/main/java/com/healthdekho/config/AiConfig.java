@@ -39,7 +39,12 @@ public class AiConfig {
             );
         }
 
-        OpenAiApi openAiApi = new OpenAiApi(apiKey);
-        return new OpenAiChatModel(openAiApi);
+        try {
+            OpenAiApi openAiApi = new OpenAiApi(apiKey);
+            return new OpenAiChatModel(openAiApi);
+        } catch (Exception e) {
+            log.error("Failed to create OpenAiChatModel", e);
+            throw new IllegalStateException("Failed to initialize OpenAI ChatModel: " + e.getMessage(), e);
+        }
     }
 }
