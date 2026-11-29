@@ -15,12 +15,13 @@ import com.healthdekho.repository.PolicyRepository;
 import com.healthdekho.repository.ProductRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.ai.chat.client.ChatClient;
-import org.springframework.ai.chat.prompt.Prompt;
-import org.springframework.ai.chat.prompt.PromptTemplate;
+import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import jakarta.annotation.PostConstruct;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JsonNode;
@@ -39,6 +40,8 @@ import java.util.stream.Collectors;
 public class AiRecommendationService {
 
     @Autowired
+    private ChatModel chatModel;
+
     private ChatClient chatClient;
 
     @Autowired
@@ -58,6 +61,11 @@ public class AiRecommendationService {
 
     @Value("${spring.ai.openai.model:gpt-4-turbo-preview}")
     private String aiModel;
+
+    @PostConstruct
+    public void initializeChatClient() {
+        this.chatClient = ChatClient.builder(chatModel).build();
+    }
 
     /**
      * Generate personalized recommendations for a customer using Spring AI.
@@ -306,17 +314,17 @@ public class AiRecommendationService {
                     String productCode = node.get("product_code").asText();
                     Product product = productsByCode.get(productCode);
 
-                    // Pattern matching with instanceof (Java 21)
-                    if (product instanceof Product p) {
+                    // Check if product exists
+                    if (product != null) {
                         ProductRecommendationRecord rec = new ProductRecommendationRecord(
-                                p.getProductId(),
+                                product.getProductId(),
                                 productCode,
                                 node.get("policy_name").asText(),
                                 node.get("policy_type").asText(),
                                 node.get("policy_term_years").asInt(),
-                                p.getSumInsured(),
+                                product.getSumInsured(),
                                 node.get("premium_frequency").asText(),
-                                p.getPremiumAmount(),
+                                product.getPremiumAmount(),
                                 node.get("recommendation_reason").asText(),
                                 node.get("suitability_description").asText()
                         );
