@@ -14,14 +14,13 @@ import com.healthdekho.repository.CustomerRepository;
 import com.healthdekho.repository.PolicyRepository;
 import com.healthdekho.repository.ProductRepository;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.model.ChatModel;
+import org.springframework.ai.chat.prompt.Prompt;
+import org.springframework.ai.chat.prompt.PromptTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import jakarta.annotation.PostConstruct;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JsonNode;
@@ -42,8 +41,6 @@ public class AiRecommendationService {
     @Autowired
     private ChatModel chatModel;
 
-    private ChatClient chatClient;
-
     @Autowired
     private CustomerRepository customerRepository;
 
@@ -61,11 +58,6 @@ public class AiRecommendationService {
 
     @Value("${spring.ai.openai.model:gpt-4-turbo-preview}")
     private String aiModel;
-
-    @PostConstruct
-    public void initializeChatClient() {
-        this.chatClient = ChatClient.builder(chatModel).build();
-    }
 
     /**
      * Generate personalized recommendations for a customer using Spring AI.
@@ -260,16 +252,16 @@ public class AiRecommendationService {
     }
 
     /**
-     * Call Spring AI ChatClient to generate recommendations
+     * Call Spring AI ChatModel to generate recommendations
      */
-    private String callAiService(String prompt) {
-        log.debug("Calling AI service with prompt length: {}", prompt.length());
+    private String callAiService(String promptText) {
+        log.debug("Calling AI service with prompt length: {}", promptText.length());
 
         try {
-            String response = chatClient.prompt()
-                    .user(prompt)
-                    .call()
-                    .content();
+            PromptTemplate promptTemplate = new PromptTemplate(promptText);
+            Prompt prompt = promptTemplate.create();
+
+            String response = chatModel.call(prompt).getResult().getOutput().getContent();
 
             log.debug("AI service response length: {}", response.length());
             return response;
