@@ -14,7 +14,7 @@ import com.healthdekho.repository.CustomerRepository;
 import com.healthdekho.repository.PolicyRepository;
 import com.healthdekho.repository.ProductRepository;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.ai.openai.OpenAiChatClient;
+import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.ai.chat.prompt.PromptTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -39,7 +39,7 @@ import java.util.stream.Collectors;
 public class AiRecommendationService {
 
     @Autowired
-    private OpenAiChatClient openAiChatClient;
+    private ChatClient chatClient;
 
     @Autowired
     private CustomerRepository customerRepository;
@@ -252,16 +252,16 @@ public class AiRecommendationService {
     }
 
     /**
-     * Call Spring AI OpenAiChatClient to generate recommendations
+     * Call Spring AI ChatClient to generate recommendations
      */
     private String callAiService(String prompt) {
         log.debug("Calling AI service with prompt length: {}", prompt.length());
 
         try {
-            PromptTemplate promptTemplate = new PromptTemplate(prompt);
-            Prompt aiPrompt = promptTemplate.create();
-
-            String response = openAiChatClient.call(aiPrompt).getResult().getOutput().getContent();
+            String response = chatClient.prompt()
+                    .user(prompt)
+                    .call()
+                    .content();
 
             log.debug("AI service response length: {}", response.length());
             return response;
