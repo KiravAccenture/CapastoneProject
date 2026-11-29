@@ -19,6 +19,7 @@ import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.ai.chat.prompt.PromptTemplate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.lang.Nullable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -38,7 +39,8 @@ import java.util.stream.Collectors;
 @Slf4j
 public class AiRecommendationService {
 
-    @Autowired
+    @Nullable
+    @Autowired(required = false)
     private ChatModel chatModel;
 
     @Autowired
@@ -256,6 +258,12 @@ public class AiRecommendationService {
      */
     private String callAiService(String promptText) {
         log.debug("Calling AI service with prompt length: {}", promptText.length());
+
+        if (chatModel == null) {
+            log.error("ChatModel not initialized. OPENAI_API_KEY environment variable is not set.");
+            throw new AiServiceUnavailableException("OpenAI",
+                    "ChatModel not available. Please set OPENAI_API_KEY environment variable and restart the application.");
+        }
 
         try {
             PromptTemplate promptTemplate = new PromptTemplate(promptText);
