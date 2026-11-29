@@ -58,7 +58,7 @@ public class AiRecommendationService {
     @Value("${app.ai.recommendation.max-recommendations:10}")
     private int maxRecommendations;
 
-    @Value("${spring.ai.openai.model:gpt-4-turbo-preview}")
+    @Value("${spring.ai.bedrock.model:anthropic.claude-3-5-sonnet-20241022-v2:0}")
     private String aiModel;
 
     /**
@@ -260,9 +260,9 @@ public class AiRecommendationService {
         log.debug("Calling AI service with prompt length: {}", promptText.length());
 
         if (chatModel == null) {
-            log.error("ChatModel not initialized. OPENAI_API_KEY environment variable is not set.");
-            throw new AiServiceUnavailableException("OpenAI",
-                    "ChatModel not available. Please set OPENAI_API_KEY environment variable and restart the application.");
+            log.error("ChatModel not initialized. AWS credentials are not configured.");
+            throw new AiServiceUnavailableException("AWS Bedrock",
+                    "ChatModel not available. Please configure AWS credentials and ensure Bedrock model access is enabled.");
         }
 
         try {
@@ -275,12 +275,12 @@ public class AiRecommendationService {
             return response;
 
         } catch (IllegalArgumentException e) {
-            log.error("AI API key not configured or invalid", e);
-            throw new AiServiceUnavailableException("OpenAI",
-                    "API key not configured. Set OPENAI_API_KEY environment variable", e);
+            log.error("AWS Bedrock credentials not configured or invalid", e);
+            throw new AiServiceUnavailableException("AWS Bedrock",
+                    "AWS credentials not configured. Configure AWS_REGION, AWS_ACCESS_KEY_ID, and AWS_SECRET_ACCESS_KEY", e);
         } catch (Exception e) {
             log.error("AI service call failed", e);
-            throw new AiServiceUnavailableException("OpenAI",
+            throw new AiServiceUnavailableException("AWS Bedrock",
                     "Service unavailable: " + e.getMessage(), e);
         }
     }
