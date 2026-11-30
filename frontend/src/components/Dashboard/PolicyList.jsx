@@ -18,7 +18,7 @@ export default function PolicyList({ policies }) {
   };
 
   const getStatusClass = (status) => {
-    return `status-${status.toLowerCase()}`;
+    return `status-${status?.toLowerCase() || 'unknown'}`;
   };
 
   return (
@@ -54,8 +54,8 @@ export default function PolicyList({ policies }) {
                 <td className="amount">{formatCurrency(policy.premiumAmount)}</td>
                 <td className="amount">{formatCurrency(policy.sumInsured)}</td>
                 <td>
-                  <span className={`status-badge ${getStatusClass(policy.status)}`}>
-                    {policy.status}
+                  <span className={`status-badge ${getStatusClass(policy.policyStatus)}`}>
+                    {policy.policyStatus}
                   </span>
                 </td>
               </tr>
@@ -73,7 +73,7 @@ export default function PolicyList({ policies }) {
         <div className="summary-card">
           <h3>Active Policies</h3>
           <p className="summary-value">
-            {policies.filter((p) => p.status === 'Active').length}
+            {policies.filter((p) => p.policyStatus === 'ACTIVE').length}
           </p>
         </div>
 
