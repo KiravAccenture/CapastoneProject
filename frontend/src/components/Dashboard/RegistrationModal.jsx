@@ -54,6 +54,16 @@ export default function RegistrationModal({ product, onClose, onSuccess }) {
 
       const customer = JSON.parse(customerData);
 
+      // Log the request payload for debugging
+      const payload = {
+        customer_id: customer.customerId,
+        product_id: product.productId,
+        policy_start_date: formData.startDate,
+      };
+      console.log('Policy Registration Request:', payload);
+      console.log('Customer Data:', customer);
+      console.log('Product Data:', product);
+
       // Call the registerPolicy API endpoint
       const response = await policyService.registerPolicy(
         customer.customerId,
@@ -77,28 +87,48 @@ export default function RegistrationModal({ product, onClose, onSuccess }) {
         }, 2000);
       }
     } catch (err) {
+      // Log complete error for debugging
+      console.error('Registration Error - Full Error Object:', err);
+      console.error('Error Response Status:', err.response?.status);
+      console.error('Error Response Headers:', err.response?.headers);
+      console.error('Error Response Data:', err.response?.data);
+
       // Handle specific error responses from backend
       if (err.response?.data) {
         const errorData = err.response.data;
+        let errorMessage = '';
+
+        // Extract error details in order of preference
         if (errorData.error) {
-          setError(errorData.error);
+          errorMessage = errorData.error;
         } else if (errorData.message) {
-          setError(errorData.message);
+          errorMessage = errorData.message;
         } else {
-          setError('Failed to register policy. Please try again.');
+          errorMessage = 'Failed to register policy. Please try again.';
         }
 
-        // Log additional error details
+        // Add additional context if available
         if (errorData.code) {
-          console.error('Error code:', errorData.code);
+          errorMessage += ` [Code: ${errorData.code}]`;
+          console.error('Error Code:', errorData.code);
         }
         if (errorData.reason) {
-          console.error('Reason:', errorData.reason);
+          console.error('Error Reason:', errorData.reason);
         }
+        if (errorData.field) {
+          errorMessage += ` [Field: ${errorData.field}]`;
+          console.error('Error Field:', errorData.field);
+        }
+
+        setError(errorMessage);
+      } else if (err.request) {
+        // Request made but no response received
+        console.error('No response received from server');
+        setError('No response from server. Please check your network connection.');
       } else {
-        setError('Failed to register policy. Please try again.');
+        // Other errors
+        setError(err.message || 'An unexpected error occurred. Please try again.');
       }
-      console.error('Registration error:', err);
     } finally {
       setLoading(false);
     }
