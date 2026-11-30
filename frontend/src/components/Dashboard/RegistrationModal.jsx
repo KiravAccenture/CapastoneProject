@@ -26,6 +26,9 @@ export default function RegistrationModal({ product, onClose, onSuccess }) {
   };
 
   const generatePolicyNumber = () => {
+    if (!product?.productType) {
+      return 'AUTO-GENERATED';
+    }
     const typePrefix = product.productType.split(' ')[0].substring(0, 2).toUpperCase();
     const year = new Date().getFullYear();
     const random = Math.floor(Math.random() * 1000)
